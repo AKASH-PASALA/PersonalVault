@@ -21,6 +21,15 @@ Item {
         titleField.forceInputFocus()
     }
 
+    function closeEditor() {
+        editingId = -1
+        titleField.text = ""
+        categoryField.text = "General"
+        contentArea.text = ""
+        noteFavorite = false
+        vault.clearSelectedNote()
+    }
+
     function applyFilter() {
         vault.loadNotes(searchField.text, activeCategory, favoritesOnly)
     }
@@ -39,6 +48,17 @@ Item {
         function onSelectedNoteChanged() {
             if (vault.selectedNote && vault.selectedNote.id) {
                 root.loadIntoEditor(vault.selectedNote)
+            }
+        }
+        function onNoteSaved() {
+            root.closeEditor()
+            searchField.text = ""
+            root.activeCategory = ""
+            root.favoritesOnly = false
+        }
+        function onNoteCategoriesChanged() {
+            if (root.activeCategory !== "" && vault.noteCategories.indexOf(root.activeCategory) === -1) {
+                root.activeCategory = ""
             }
         }
     }
@@ -99,15 +119,16 @@ Item {
                     active: root.favoritesOnly
                     onClicked: { root.favoritesOnly = !root.favoritesOnly; root.applyFilter() }
                 }
-                CategoryChip {
-                    text: "Personal"
-                    active: root.activeCategory === "Personal"
-                    onClicked: { root.activeCategory = root.activeCategory === "Personal" ? "" : "Personal"; root.applyFilter() }
-                }
-                CategoryChip {
-                    text: "Work"
-                    active: root.activeCategory === "Work"
-                    onClicked: { root.activeCategory = root.activeCategory === "Work" ? "" : "Work"; root.applyFilter() }
+                Repeater {
+                    model: vault.noteCategories
+                    CategoryChip {
+                        text: modelData
+                        active: root.activeCategory === modelData
+                        onClicked: {
+                            root.activeCategory = root.activeCategory === modelData ? "" : modelData
+                            root.applyFilter()
+                        }
+                    }
                 }
             }
 
@@ -309,7 +330,7 @@ Item {
                         horizontalPadding: 14
                         onClicked: {
                             vault.deleteNote(root.editingId)
-                            root.editingId = -1
+                            root.closeEditor()
                         }
                     }
 
@@ -328,6 +349,17 @@ Item {
                             categoryField.text,
                             root.noteFavorite
                         )
+                    }
+
+                    LuxuryButton {
+                        Layout.fillWidth: false
+                        Layout.preferredWidth: 36
+                        Layout.minimumWidth: 36
+                        variant: "ghost"
+                        iconName: "x"
+                        buttonHeight: 36
+                        horizontalPadding: 0
+                        onClicked: root.closeEditor()
                     }
                 }
 

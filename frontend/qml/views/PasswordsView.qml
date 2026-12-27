@@ -32,6 +32,19 @@ Item {
         siteField.forceInputFocus()
     }
 
+    function closeEditor() {
+        editingId = -1
+        siteField.text = ""
+        urlField.text = ""
+        userField.text = ""
+        secretField.text = ""
+        notesArea.text = ""
+        catField.text = "General"
+        entryFavorite = false
+        secretField.showPassword = false
+        vault.clearSelectedPassword()
+    }
+
     function applyFilter() {
         vault.loadPasswords(searchField.text, activeCategory, favoritesOnly)
     }
@@ -61,6 +74,17 @@ Item {
                 catField.text = p.category || "General"
                 entryFavorite = Boolean(p.is_favorite)
                 secretField.showPassword = false
+            }
+        }
+        function onPasswordSaved() {
+            root.closeEditor()
+            searchField.text = ""
+            root.activeCategory = ""
+            root.favoritesOnly = false
+        }
+        function onPasswordCategoriesChanged() {
+            if (root.activeCategory !== "" && vault.passwordCategories.indexOf(root.activeCategory) === -1) {
+                root.activeCategory = ""
             }
         }
     }
@@ -120,15 +144,16 @@ Item {
                     active: root.favoritesOnly
                     onClicked: { root.favoritesOnly = !root.favoritesOnly; root.applyFilter() }
                 }
-                CategoryChip {
-                    text: "Work"
-                    active: root.activeCategory === "Work"
-                    onClicked: { root.activeCategory = root.activeCategory === "Work" ? "" : "Work"; root.applyFilter() }
-                }
-                CategoryChip {
-                    text: "Finance"
-                    active: root.activeCategory === "Finance"
-                    onClicked: { root.activeCategory = root.activeCategory === "Finance" ? "" : "Finance"; root.applyFilter() }
+                Repeater {
+                    model: vault.passwordCategories
+                    CategoryChip {
+                        text: modelData
+                        active: root.activeCategory === modelData
+                        onClicked: {
+                            root.activeCategory = root.activeCategory === modelData ? "" : modelData
+                            root.applyFilter()
+                        }
+                    }
                 }
             }
 
@@ -360,7 +385,7 @@ Item {
                         horizontalPadding: 14
                         onClicked: {
                             vault.deletePassword(root.editingId)
-                            root.editingId = -1
+                            root.closeEditor()
                         }
                     }
 
@@ -382,6 +407,17 @@ Item {
                             catField.text,
                             root.entryFavorite
                         )
+                    }
+
+                    LuxuryButton {
+                        Layout.fillWidth: false
+                        Layout.preferredWidth: 36
+                        Layout.minimumWidth: 36
+                        variant: "ghost"
+                        iconName: "x"
+                        buttonHeight: 36
+                        horizontalPadding: 0
+                        onClicked: root.closeEditor()
                     }
                 }
 

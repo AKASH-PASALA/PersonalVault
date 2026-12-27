@@ -50,8 +50,12 @@ class VaultBridge(QObject):
     vaultLocked = Signal(str)  # reason message
     dashboardChanged = Signal()
     notesChanged = Signal()
+    noteCategoriesChanged = Signal()
+    noteSaved = Signal()
     selectedNoteChanged = Signal()
     passwordsChanged = Signal()
+    passwordCategoriesChanged = Signal()
+    passwordSaved = Signal()
     selectedPasswordChanged = Signal()
     generatedPasswordChanged = Signal()
     linksChanged = Signal()
@@ -103,8 +107,10 @@ class VaultBridge(QObject):
             "categories": {},
         }
         self._notes: list[dict[str, Any]] = []
+        self._note_categories: list[str] = []
         self._selected_note: dict[str, Any] = {}
         self._passwords: list[dict[str, Any]] = []
+        self._password_categories: list[str] = []
         self._selected_password: dict[str, Any] = {}
         self._generated_password: dict[str, Any] = {}
         self._links: list[dict[str, Any]] = []
@@ -203,8 +209,10 @@ class VaultBridge(QObject):
         self._pdf_provider.clear()
         self._recent.clear()
         self._notes = []
+        self._note_categories = []
         self._selected_note = {}
         self._passwords = []
+        self._password_categories = []
         self._selected_password = {}
         self._generated_password = {}
         self._links = []
@@ -233,8 +241,10 @@ class VaultBridge(QObject):
             "categories": {},
         }
         self.notesChanged.emit()
+        self.noteCategoriesChanged.emit()
         self.selectedNoteChanged.emit()
         self.passwordsChanged.emit()
+        self.passwordCategoriesChanged.emit()
         self.selectedPasswordChanged.emit()
         self.generatedPasswordChanged.emit()
         self.linksChanged.emit()
@@ -292,9 +302,22 @@ class VaultBridge(QObject):
     def recentItems(self) -> list[dict[str, Any]]:
         return self._recent.list_items()
 
+    @staticmethod
+    def _extract_categories(rows: list[dict[str, Any]]) -> list[str]:
+        seen: dict[str, str] = {}
+        for row in rows:
+            raw = str(row.get("category") or "").strip()
+            if raw and raw.lower() not in seen:
+                seen[raw.lower()] = raw
+        return sorted(seen.values(), key=lambda s: s.lower())
+
     @Property("QVariantList", notify=notesChanged)
     def notes(self) -> list[dict[str, Any]]:
         return self._notes
+
+    @Property("QVariantList", notify=noteCategoriesChanged)
+    def noteCategories(self) -> list[str]:
+        return self._note_categories
 
     @Property("QVariantMap", notify=selectedNoteChanged)
     def selectedNote(self) -> dict[str, Any]:
@@ -303,6 +326,10 @@ class VaultBridge(QObject):
     @Property("QVariantList", notify=passwordsChanged)
     def passwords(self) -> list[dict[str, Any]]:
         return self._passwords
+
+    @Property("QVariantList", notify=passwordCategoriesChanged)
+    def passwordCategories(self) -> list[str]:
+        return self._password_categories
 
     @Property("QVariantMap", notify=selectedPasswordChanged)
     def selectedPassword(self) -> dict[str, Any]:
@@ -509,10 +536,16 @@ class VaultBridge(QObject):
     @Slot(str, str, bool)
     def loadNotes(self, search: str, category: str, favorites_only: bool) -> None:
         fav = True if favorites_only else None
+        is_unfiltered = not search.strip() and not category.strip() and not favorites_only
 
         def _on_ok(rows: list[dict[str, Any]]) -> None:
             self._notes = rows
             self.notesChanged.emit()
+            if is_unfiltered:
+                cats = self._extract_categories(rows)
+                if cats != self._note_categories:
+                    self._note_categories = cats
+                    self.noteCategoriesChanged.emit()
 
         self._run_async(
             lambda: self._api.list_notes(
@@ -540,6 +573,11 @@ class VaultBridge(QObject):
 
         self._run_async(lambda: self._api.get_note(note_id), _on_ok, show_busy=False)
 
+    @Slot()
+    def clearSelectedNote(self) -> None:
+        self._selected_note = {}
+        self.selectedNoteChanged.emit()
+
     @Slot(int, str, str, str, bool)
     def saveNote(
         self, note_id: int, title: str, content: str, category: str, is_favorite: bool
@@ -555,7 +593,7 @@ class VaultBridge(QObject):
             return
 
         def _on_ok(saved: dict[str, Any]) -> None:
-            self._selected_note = saved
+            self._selected_note = {}
             self._recent.record(
                 "note",
                 int(saved["id"]),
@@ -564,6 +602,7 @@ class VaultBridge(QObject):
                 saved.get("category", "General"),
             )
             self.selectedNoteChanged.emit()
+            self.noteSaved.emit()
             self.recentItemsChanged.emit()
             self.loadNotes("", "", False)
             self.refreshDashboard()
@@ -593,10 +632,16 @@ class VaultBridge(QObject):
     @Slot(str, str, bool)
     def loadPasswords(self, search: str, category: str, favorites_only: bool) -> None:
         fav = True if favorites_only else None
+        is_unfiltered = not search.strip() and not category.strip() and not favorites_only
 
         def _on_ok(rows: list[dict[str, Any]]) -> None:
             self._passwords = rows
             self.passwordsChanged.emit()
+            if is_unfiltered:
+                cats = self._extract_categories(rows)
+                if cats != self._password_categories:
+                    self._password_categories = cats
+                    self.passwordCategoriesChanged.emit()
 
         self._run_async(
             lambda: self._api.list_passwords(
@@ -656,7 +701,7 @@ class VaultBridge(QObject):
             return
 
         def _on_ok(saved: dict[str, Any]) -> None:
-            self._selected_password = saved
+            self._selected_password = {}
             self._recent.record(
                 "password",
                 int(saved["id"]),
@@ -665,6 +710,7 @@ class VaultBridge(QObject):
                 saved.get("category", "General"),
             )
             self.selectedPasswordChanged.emit()
+            self.passwordSaved.emit()
             self.recentItemsChanged.emit()
             self.loadPasswords("", "", False)
             self.refreshDashboard()
