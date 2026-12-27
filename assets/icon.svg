@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Warm Ivory / Pearl Base -->
+    <linearGradient id="bgIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="55%" stop-color="#F4F1EA"/>
+      <stop offset="100%" stop-color="#E5DFD3"/>
+    </linearGradient>
+
+    <!-- Brushed Champagne Silver Rim -->
+    <linearGradient id="rimChampagne" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAE8E2"/>
+      <stop offset="35%" stop-color="#C7C5BE"/>
+      <stop offset="70%" stop-color="#DFDDD6"/>
+      <stop offset="100%" stop-color="#9A968D"/>
+    </linearGradient>
+
+    <!-- Faceted Graphite Shield -->
+    <linearGradient id="shieldGraphite" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#363532"/>
+      <stop offset="50%" stop-color="#252525"/>
+      <stop offset="100%" stop-color="#191816"/>
+    </linearGradient>
+
+    <!-- Machined Vault Dial -->
+    <radialGradient id="dialSilver" cx="0.38" cy="0.32" r="0.72">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="48%" stop-color="#D5D2CA"/>
+      <stop offset="88%" stop-color="#B7B4AC"/>
+      <stop offset="100%" stop-color="#938F86"/>
+    </radialGradient>
+
+    <!-- Anodized Red Precision Accent -->
+    <linearGradient id="accentRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9333B"/>
+      <stop offset="100%" stop-color="#991E24"/>
+    </linearGradient>
+
+    <!-- Soft Glass Top Sheen -->
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#25221C" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Architectural Squircle -->
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#rimChampagne)"/>
+  <rect x="16" y="16" width="224" height="224" rx="49" fill="url(#bgIvory)"/>
+
+  <!-- Top Subtle Pearl Specular Highlight -->
+  <path d="M 58 20 H 198 A 40 40 0 0 1 236 58 V 112 Q 128 84 20 112 V 58 A 40 40 0 0 1 58 20 Z"
+        fill="url(#glassSheen)"/>
+
+  <!-- Precision Outer Hairline Ring -->
+  <rect x="24" y="24" width="208" height="208" rx="42" fill="none" stroke="#E0DCD3" stroke-width="1.5"/>
+
+  <!-- Original Faceted Security Shield Emblem -->
+  <g filter="url(#softShadow)">
+    <path d="M 128 40 L 198 66 L 192 140 C 188 179 162 204 128 218 C 94 204 68 179 64 140 L 58 66 Z"
+          fill="url(#rimChampagne)"/>
+    <path d="M 128 47 L 190 71 L 185 139 C 181 174 158 197 128 210 C 98 197 75 174 71 139 L 66 71 Z"
+          fill="url(#shieldGraphite)"/>
+  </g>
+
+  <!-- Architectural Left/Right Graphite Facet Reflection -->
+  <path d="M 128 47 L 128 210 C 98 197 75 174 71 139 L 66 71 Z"
+        fill="#FFFFFF" fill-opacity="0.05"/>
+
+  <!-- Recessed Red Signature Top Crest Bar -->
+  <rect x="108" y="61" width="40" height="5" rx="2.5" fill="url(#accentRed)"/>
+
+  <!-- Precision Vault Chronograph Dial -->
+  <circle cx="128" cy="127" r="44" fill="#181715"/>
+  <circle cx="128" cy="127" r="40" fill="url(#dialSilver)"/>
+  <circle cx="128" cy="127" r="30" fill="none" stroke="#7A766E" stroke-width="1.5" stroke-opacity="0.65"/>
+
+  <!-- Minimal Radial Index Ticks -->
+  <g stroke="#252525" stroke-width="2.4" stroke-linecap="round" opacity="0.72">
+    <line x1="128" y1="90" x2="128" y2="96"/>
+    <line x1="128" y1="158" x2="128" y2="164"/>
+    <line x1="91" y1="127" x2="97" y2="127"/>
+    <line x1="159" y1="127" x2="165" y2="127"/>
+  </g>
+
+  <!-- Anodized Red 12-o'clock Marker -->
+  <circle cx="128" cy="92" r="3.6" fill="#B3262D"/>
+
+  <!-- Three-Spoke Precision Vault Locking Wheel -->
+  <g stroke="#252525" stroke-width="6.5" stroke-linecap="round">
+    <line x1="128" y1="127" x2="128" y2="105"/>
+    <line x1="128" y1="127" x2="147" y2="138"/>
+    <line x1="128" y1="127" x2="109" y2="138"/>
+  </g>
+  <g stroke="#F4F1EA" stroke-width="2.0" stroke-linecap="round">
+    <line x1="128" y1="127" x2="128" y2="106"/>
+    <line x1="128" y1="127" x2="146" y2="137.5"/>
+    <line x1="128" y1="127" x2="110" y2="137.5"/>
+  </g>
+
+  <!-- Central Hub Cap & Red Precision Pip -->
+  <circle cx="128" cy="127" r="10.5" fill="#252525"/>
+  <circle cx="128" cy="127" r="5" fill="url(#accentRed)"/>
+  <circle cx="126.5" cy="125.5" r="1.4" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>

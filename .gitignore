@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local vault data and encrypted storage (never commit user data)
+storage/*
+!storage/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+*.enc
+
+# Testing & tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging & installer build outputs
+build/
+dist/
+*.spec.bak
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
