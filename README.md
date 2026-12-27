@@ -14,10 +14,13 @@
 
 <br />
 
-[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-252525?style=flat-square&labelColor=F4F1EA)](https://github.com/AKASH-PASALA/PersonalVault/releases/latest)
-[![Encryption](https://img.shields.io/badge/AES--256--GCM-Authenticated-B3262D?style=flat-square&labelColor=252525)](#security-architecture)
-[![KDF](https://img.shields.io/badge/Argon2id-Key%20Derivation-252525?style=flat-square&labelColor=E5E1D9)](#security-architecture)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-252525?style=flat-square&labelColor=F4F1EA)](https://github.com/AKASH-PASALA/PersonalVault/releases/latest)
+[![Platform](docs/badges/platform.svg)](https://github.com/AKASH-PASALA/PersonalVault/releases/latest)
+&nbsp;
+[![Encryption](docs/badges/encryption.svg)](#security-architecture)
+&nbsp;
+[![KDF](docs/badges/kdf.svg)](#security-architecture)
+&nbsp;
+[![Release](docs/badges/release.svg)](https://github.com/AKASH-PASALA/PersonalVault/releases/latest)
 
 <br />
 

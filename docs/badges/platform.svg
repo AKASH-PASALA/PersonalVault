@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="22" role="img" aria-label="Windows: 10 | 11 x64">
+  <rect width="166" height="22" rx="3" fill="#252525"/>
+  <rect width="68" height="22" rx="3" fill="#F4F1EA"/>
+  <rect x="65" width="3" height="22" fill="#F4F1EA"/>
+  <rect x="0.5" y="0.5" width="165" height="21" rx="2.5" fill="none" stroke="#C7C5BE" stroke-opacity="0.5"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="middle" dominant-baseline="central">
+    <text x="34" y="11" fill="#252525">WINDOWS</text>
+    <text x="117" y="11" fill="#FFFFFF">10 | 11 x64</text>
+  </g>
+</svg>
